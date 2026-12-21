@@ -1,0 +1,49 @@
+{
+  "name": "Mesa de Ayuda OTIC - MPPC",
+  "short_name": "Helpdesk MPPC",
+  "description": "Sistema Helpdesk y gestión de tickets de soporte técnico del Ministerio del Poder Popular para la Cultura de Venezuela",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f2c59",
+  "lang": "es-VE",
+  "categories": ["productivity", "utilities", "business"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nuevo Ticket",
+      "short_name": "Nuevo Ticket",
+      "description": "Reportar una incidencia o solicitar soporte técnico",
+      "url": "/nuevo-ticket",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Consultar Ticket",
+      "short_name": "Consultar",
+      "description": "Verificar el estado de un ticket por código",
+      "url": "/consultar",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
