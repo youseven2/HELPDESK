@@ -129,21 +129,6 @@ export default function LoginPage() {
             )}
             {loading ? "Verificando..." : "Ingresar al Sistema"}
           </button>
-
-          <div className="rounded-xl bg-blue-50/70 border border-blue-100 p-3 text-xs text-slate-600 space-y-1">
-            <p className="font-semibold text-[#0F2C59]">
-              Credenciales iniciales (Seed):
-            </p>
-            <p>
-              Administrador: <code className="font-mono font-bold">admin</code>{" "}
-              / <code className="font-mono font-bold">123456</code>
-            </p>
-            <p>
-              Técnico ejemplo:{" "}
-              <code className="font-mono font-bold">c.mendoza</code> /{" "}
-              <code className="font-mono font-bold">123456</code>
-            </p>
-          </div>
         </form>
 
         <div className="text-center">
