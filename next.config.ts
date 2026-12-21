@@ -4,9 +4,13 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  experimental: {
-    turbopackPluginRuntimeStrategy: "forceWorkerThreads",
-  },
+  ...(process.env.VERCEL
+    ? {}
+    : {
+        experimental: {
+          turbopackPluginRuntimeStrategy: "forceWorkerThreads",
+        },
+      }),
   turbopack: {
     rules: {
       "*.css": {
