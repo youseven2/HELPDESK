@@ -178,14 +178,23 @@ export function DashboardClient() {
   return (
     <div className="space-y-6">
       {/* Encabezado de impresión */}
-      <div className="hidden print:block border-b-2 border-[#0F2C59] pb-3 mb-4">
-        <h1 className="text-xl font-bold text-[#0F2C59]">
-          Ministerio del Poder Popular para la Cultura (MPPC)
-        </h1>
-        <p className="text-sm text-slate-700">
-          Informe de Gestión — Mesa de Ayuda y Soporte Técnico (OTIC) | Fecha:{" "}
-          {formatDateVE(new Date().toISOString())}
-        </p>
+      <div className="hidden print:block border-b-2 border-[#0F2C59] pb-4 mb-5">
+        <div className="flex items-center justify-between gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/logo-mppc.png"
+            alt="Ministerio del Poder Popular para la Cultura"
+            className="h-14 w-auto object-contain"
+          />
+          <div className="text-right">
+            <h1 className="text-lg font-bold text-[#0F2C59]">
+              Informe de Gestión — Mesa de Ayuda (OTIC)
+            </h1>
+            <p className="text-xs text-slate-600">
+              Fecha de emisión: {formatDateVE(new Date().toISOString())}
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Título y Exportación */}

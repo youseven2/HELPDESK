@@ -198,23 +198,25 @@ export function AppShell({ children, user }: AppShellProps) {
       {/* Contenedor Principal */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Header Móvil */}
-        <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-[#0F2C59] px-4 py-3 text-white md:hidden">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-amber-400">
-              <Headset className="h-5 w-5" />
+        <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-[#0F2C59] px-3 py-2.5 text-white md:hidden">
+          <Link href="/" className="flex items-center gap-2 min-w-0">
+            <div className="rounded-lg bg-white px-2 py-1 shadow-sm shrink-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/logo-mppc.png"
+                alt="Ministerio del Poder Popular para la Cultura"
+                className="h-6 w-auto object-contain"
+              />
             </div>
-            <div>
-              <p className="text-sm font-bold leading-tight">MPPC Helpdesk</p>
-              <p className="text-[10px] text-blue-200">
-                Ministerio del Poder Popular para la Cultura
-              </p>
-            </div>
+            <span className="truncate text-xs font-bold text-amber-300">
+              Helpdesk
+            </span>
           </Link>
           {user ? (
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs font-medium text-white"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs font-medium text-white"
             >
               <LogOut className="h-3.5 w-3.5" />
               Salir
@@ -222,7 +224,7 @@ export function AppShell({ children, user }: AppShellProps) {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 shadow-sm hover:bg-amber-400 transition"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 shadow-sm hover:bg-amber-400 transition"
             >
               <LogIn className="h-3.5 w-3.5" />
               Acceso OTIC
@@ -230,15 +232,21 @@ export function AppShell({ children, user }: AppShellProps) {
           )}
         </header>
 
-        {/* Banner Institucional Superior (Desktop) */}
-        <div className="no-print hidden md:flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3">
-          <div className="flex items-center gap-2 text-xs text-slate-600">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#0F2C59]" />
-            <span className="font-semibold text-slate-800">
-              Ministerio del Poder Popular para la Cultura (MPPC)
+        {/* Cintillo Institucional Superior (Desktop) */}
+        <div className="no-print hidden md:flex items-center justify-between border-b border-slate-200 bg-white px-6 py-2.5">
+          <div className="flex items-center gap-4 text-xs text-slate-600">
+            <Link href="/" className="shrink-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/logo-mppc.png"
+                alt="Ministerio del Poder Popular para la Cultura"
+                className="h-9 w-auto object-contain"
+              />
+            </Link>
+            <span className="h-5 w-px bg-slate-200" />
+            <span className="font-medium text-slate-700">
+              Sistema de Gestión de Soporte Técnico — OTIC
             </span>
-            <span className="text-slate-300">|</span>
-            <span>Sistema de Gestión de Soporte Técnico — OTIC</span>
           </div>
           {user ? (
             <div className="flex items-center gap-3 text-xs">

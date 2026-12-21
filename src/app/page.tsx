@@ -56,9 +56,19 @@ export default async function HomePage() {
         {/* Hero Institucional */}
         <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0F2C59] via-[#153B75] to-[#1E4B8F] p-6 text-white shadow-md md:p-10">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-amber-300 backdrop-blur">
-              <span className="h-2 w-2 rounded-full bg-amber-400" />
-              Oficina de Tecnología de la Información y Comunicación (OTIC)
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="rounded-xl bg-white px-3.5 py-2 shadow-sm">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/logo-mppc.png"
+                  alt="Ministerio del Poder Popular para la Cultura"
+                  className="h-9 w-auto object-contain sm:h-10"
+                />
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-amber-300 backdrop-blur">
+                <span className="h-2 w-2 rounded-full bg-amber-400" />
+                Oficina de Tecnología de la Información y Comunicación (OTIC)
+              </div>
             </div>
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
               Mesa de Ayuda y Soporte Técnico — MPPC

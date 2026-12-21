@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Headset, Loader2, LogIn, ArrowLeft } from "lucide-react";
+import { Loader2, LogIn, ArrowLeft } from "lucide-react";
 import { useToast } from "@/components/ToastProvider";
 
 export default function LoginPage() {
@@ -62,9 +62,14 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-slate-100 via-blue-50/40 to-slate-100 p-4">
       <div className="w-full max-w-md space-y-6">
-        <div className="text-center space-y-2">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0F2C59] text-amber-400 shadow-md">
-            <Headset className="h-8 w-8" />
+        <div className="text-center space-y-3">
+          <div className="mx-auto inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-3 shadow-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logo-mppc.png"
+              alt="Ministerio del Poder Popular para la Cultura"
+              className="h-12 w-auto object-contain"
+            />
           </div>
           <h1 className="text-xl font-bold text-slate-900">
             Mesa de Ayuda OTIC — MPPC
