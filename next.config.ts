@@ -5,21 +5,6 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  ...(process.env.VERCEL
-    ? {}
-    : {
-        experimental: {
-          turbopackPluginRuntimeStrategy: "forceWorkerThreads",
-        },
-      }),
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;
