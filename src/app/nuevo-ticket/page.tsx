@@ -11,10 +11,12 @@ import {
   Send,
   Search,
   X,
+  MessageCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { useToast } from "@/components/ToastProvider";
 import type { SessionPayload } from "@/lib/auth";
+import { buildTicketCreatedWhatsAppUrl } from "@/lib/whatsapp";
 import {
   MPPC_DEPENDENCIAS,
   TICKET_CATEGORIES,
@@ -183,8 +185,9 @@ export default function NuevoTicketPage() {
                 ¡Solicitud Registrada Correctamente!
               </h2>
               <p className="text-sm text-slate-600">
-                Guarde el siguiente código correlativo para consultar el estado
-                de su caso en cualquier momento:
+                Se envió un aviso automático al equipo de soporte técnico en la
+                aplicación. Guarde su código correlativo para consultar el
+                estado en cualquier momento:
               </p>
             </div>
 
@@ -202,7 +205,27 @@ export default function NuevoTicketPage() {
               </button>
             </div>
 
-            <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
+            <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row sm:flex-wrap">
+              <a
+                href={buildTicketCreatedWhatsAppUrl(
+                  {
+                    codigo: createdCode,
+                    solicitante_nombre: solicitante,
+                    dependencia,
+                    categoria,
+                    prioridad,
+                    asunto,
+                    contacto,
+                  },
+                  typeof window !== "undefined" ? window.location.origin : ""
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 shadow-sm transition"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Enviar Aviso por WhatsApp
+              </a>
               <Link
                 href={`/consultar?codigo=${encodeURIComponent(createdCode)}`}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F2C59] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1E4B8F]"

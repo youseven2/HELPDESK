@@ -137,49 +137,38 @@ export function TicketsListClient({ session }: { session: SessionPayload }) {
     setSoloMios(false);
   };
 
-  const exportCsv = () => {
-    if (!tickets.length) {
-      showToast("info", "Sin datos", "No hay tickets para exportar.");
-      return;
+  const exportExcel = async () => {
+    try {
+      const params = new URLSearchParams();
+      if (q.trim()) params.set("q", q.trim());
+      if (estado) params.set("estado", estado);
+      if (prioridad) params.set("prioridad", prioridad);
+      if (tecnicoId) params.set("tecnicoId", tecnicoId);
+      if (dependencia.trim()) params.set("dependencia", dependencia.trim());
+      if (desde) params.set("desde", desde);
+      if (hasta) params.set("hasta", hasta);
+      if (soloMios) params.set("soloMios", "1");
+
+      const res = await fetch(`/api/tickets/export?${params.toString()}`);
+      if (!res.ok) {
+        showToast("error", "Error", "No se pudo generar el archivo Excel.");
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Reporte_Tickets_MPPC_${new Date().toISOString().slice(0, 10)}.xlsx`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(
+        "success",
+        "Exportado a Excel (.xlsx)",
+        "El archivo se descargó con formato profesional."
+      );
+    } catch {
+      showToast("error", "Error", "No se pudo descargar el reporte Excel.");
     }
-    const headers = [
-      "Código",
-      "Asunto",
-      "Solicitante",
-      "Dependencia",
-      "Contacto",
-      "Categoría",
-      "Prioridad",
-      "Estado",
-      "Técnico",
-      "Fecha Registro",
-    ];
-    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const rows = tickets.map((t) =>
-      [
-        t.codigo,
-        t.asunto,
-        t.solicitante_nombre,
-        t.dependencia,
-        t.contacto,
-        t.categoria,
-        t.prioridad,
-        t.estado,
-        t.tecnico_nombre || "Sin asignar",
-        formatDateVE(t.created_at),
-      ]
-        .map(esc)
-        .join(",")
-    );
-    const csv = "\uFEFF" + [headers.join(","), ...rows].join("\r\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `tickets-mppc-${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast("success", "Exportado", "Listado exportado en formato CSV.");
   };
 
   return (
@@ -196,11 +185,11 @@ export function TicketsListClient({ session }: { session: SessionPayload }) {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={exportCsv}
+            onClick={exportExcel}
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
           >
             <Download className="h-4 w-4 text-emerald-700" />
-            Exportar CSV
+            Exportar Excel (.xlsx)
           </button>
           <Link
             href="/nuevo-ticket"

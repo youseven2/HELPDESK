@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import type { SessionPayload } from "@/lib/auth";
 import { useToast } from "./ToastProvider";
+import { NotificationBell } from "./NotificationBell";
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -213,14 +214,17 @@ export function AppShell({ children, user }: AppShellProps) {
             </span>
           </Link>
           {user ? (
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs font-medium text-white"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              Salir
-            </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              {isStaff && <NotificationBell darkBg />}
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs font-medium text-white"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                Salir
+              </button>
+            </div>
           ) : (
             <Link
               href="/login"
@@ -250,6 +254,7 @@ export function AppShell({ children, user }: AppShellProps) {
           </div>
           {user ? (
             <div className="flex items-center gap-3 text-xs">
+              {isStaff && <NotificationBell />}
               <span className="text-slate-500">
                 Conectado como{" "}
                 <strong className="text-slate-800">{user.nombre}</strong>

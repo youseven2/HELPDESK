@@ -138,6 +138,18 @@ function initSchemaAndSeed(db: DatabaseSync) {
       es_interno INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS notifications (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+      ticket_id INTEGER REFERENCES tickets(id) ON DELETE CASCADE,
+      codigo TEXT NOT NULL DEFAULT '',
+      titulo TEXT NOT NULL,
+      mensaje TEXT NOT NULL,
+      tipo TEXT NOT NULL DEFAULT 'TICKET_NUEVO',
+      leida INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL
+    );
   `);
 
   const countRow = db.prepare("SELECT COUNT(*) as total FROM users").get() as {
@@ -183,7 +195,7 @@ function initSchemaAndSeed(db: DatabaseSync) {
     "TECNICO",
     JSON.stringify(["Redes", "Correo Institucional"]),
     "Oficina de Tecnología de la Información y Comunicación (OTIC)",
-    "Ext. 1012",
+    "0412-5551012",
     1,
     daysAgo(40)
   );
@@ -196,7 +208,7 @@ function initSchemaAndSeed(db: DatabaseSync) {
     "TECNICO",
     JSON.stringify(["Hardware", "Impresoras"]),
     "Oficina de Tecnología de la Información y Comunicación (OTIC)",
-    "Ext. 1015",
+    "0414-5551015",
     1,
     daysAgo(38)
   );
@@ -209,7 +221,7 @@ function initSchemaAndSeed(db: DatabaseSync) {
     "TECNICO",
     JSON.stringify(["Sistemas", "Hardware", "Soporte General"]),
     "Oficina de Tecnología de la Información y Comunicación (OTIC)",
-    "Ext. 1018",
+    "0416-5551018",
     1,
     daysAgo(35)
   );

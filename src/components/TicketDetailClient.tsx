@@ -13,10 +13,12 @@ import {
   Building2,
   Phone,
   Clock,
+  MessageCircle,
 } from "lucide-react";
 import { PriorityBadge, StatusBadge } from "./TicketBadges";
 import { useToast } from "./ToastProvider";
 import type { SessionPayload } from "@/lib/auth";
+import { buildAnalystAssignedWhatsAppUrl } from "@/lib/whatsapp";
 import {
   TICKET_PRIORITIES,
   TICKET_STATUSES,
@@ -39,6 +41,7 @@ interface TicketDetail {
   estado: TicketStatus;
   tecnico_id: number | null;
   tecnico_nombre: string | null;
+  tecnico_telefono?: string | null;
   solucion_tecnica: string;
   created_at: string;
   updated_at: string;
@@ -59,6 +62,7 @@ interface TechUser {
   id: number;
   nombre: string;
   role: string;
+  telefono?: string;
   especialidades: string[];
 }
 
@@ -516,6 +520,33 @@ export function TicketDetailClient({
               )}
               Guardar Cambios
             </button>
+
+            {(() => {
+              const selectedTech = techs.find(
+                (t) => String(t.id) === tecnicoId
+              );
+              const targetName =
+                selectedTech?.nombre || ticket.tecnico_nombre;
+              const targetPhone =
+                selectedTech?.telefono || ticket.tecnico_telefono;
+              if (!tecnicoId && !ticket.tecnico_id) return null;
+              return (
+                <a
+                  href={buildAnalystAssignedWhatsAppUrl(
+                    ticket,
+                    targetPhone,
+                    targetName,
+                    typeof window !== "undefined" ? window.location.origin : ""
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-700 transition"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Notificar Analista por WhatsApp
+                </a>
+              );
+            })()}
           </form>
         </div>
       </div>

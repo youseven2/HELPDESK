@@ -223,6 +223,20 @@ export async function POST(req: Request) {
       now
     );
 
+    // Notificación en la aplicación para todo el personal de soporte (user_id = NULL)
+    db.prepare(
+      `
+      INSERT INTO notifications (user_id, ticket_id, codigo, titulo, mensaje, tipo, leida, created_at)
+      VALUES (NULL, ?, ?, ?, ?, 'TICKET_NUEVO', 0, ?)
+    `
+    ).run(
+      ticketId,
+      codigo,
+      `Nuevo Ticket ${codigo} (${prioridad})`,
+      `${solicitante_nombre} (${dependencia}) reportó: ${asunto}`,
+      now
+    );
+
     const created = db
       .prepare("SELECT * FROM tickets WHERE id = ?")
       .get(ticketId);

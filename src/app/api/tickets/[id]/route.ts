@@ -22,7 +22,7 @@ export async function GET(
   const ticket = db
     .prepare(
       `
-      SELECT t.*, u.nombre AS tecnico_nombre
+      SELECT t.*, u.nombre AS tecnico_nombre, u.telefono AS tecnico_telefono
       FROM tickets t
       LEFT JOIN users u ON u.id = t.tecnico_id
       WHERE t.id = ?
@@ -177,6 +177,20 @@ export async function PATCH(
             detalle: `Ticket asignado al especialista ${techRow.nombre}.`,
             es_interno: 0,
           });
+          // Notificación en la aplicación para el analista asignado
+          db.prepare(
+            `
+            INSERT INTO notifications (user_id, ticket_id, codigo, titulo, mensaje, tipo, leida, created_at)
+            VALUES (?, ?, ?, ?, ?, 'TICKET_ASIGNADO', 0, ?)
+          `
+          ).run(
+            requestedTech,
+            ticketId,
+            String(current.codigo),
+            `Caso Asignado: ${current.codigo}`,
+            `Se te asignó el ticket "${current.asunto}" de ${current.dependencia}.`,
+            now
+          );
         } else {
           logEntries.push({
             accion: "Asignación",
@@ -251,7 +265,7 @@ export async function PATCH(
     const updatedTicket = db
       .prepare(
         `
-        SELECT t.*, u.nombre AS tecnico_nombre
+        SELECT t.*, u.nombre AS tecnico_nombre, u.telefono AS tecnico_telefono
         FROM tickets t
         LEFT JOIN users u ON u.id = t.tecnico_id
         WHERE t.id = ?

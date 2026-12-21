@@ -64,62 +64,28 @@ export function DashboardClient() {
       .finally(() => setLoading(false));
   }, [showToast]);
 
-  const exportCsv = () => {
-    if (!tickets.length) {
-      showToast("info", "Sin datos", "No hay tickets para exportar.");
-      return;
+  const exportExcel = async () => {
+    try {
+      const res = await fetch("/api/tickets/export");
+      if (!res.ok) {
+        showToast("error", "Error", "No se pudo generar el archivo Excel.");
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Reporte_Tickets_MPPC_${new Date().toISOString().slice(0, 10)}.xlsx`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(
+        "success",
+        "Reporte Excel (.xlsx) generado",
+        "El archivo se descargó con formato profesional."
+      );
+    } catch {
+      showToast("error", "Error", "No se pudo descargar el reporte Excel.");
     }
-
-    const headers = [
-      "Código",
-      "Asunto",
-      "Solicitante",
-      "Dependencia",
-      "Contacto",
-      "Categoría",
-      "Prioridad",
-      "Estado",
-      "Técnico Asignado",
-      "Fecha Registro",
-      "Fecha Resolución",
-    ];
-
-    const escapeCsv = (v: unknown) => {
-      const s = String(v ?? "").replace(/"/g, '""');
-      return `"${s}"`;
-    };
-
-    const rows = tickets.map((t) =>
-      [
-        t.codigo,
-        t.asunto,
-        t.solicitante_nombre,
-        t.dependencia,
-        t.contacto,
-        t.categoria,
-        t.prioridad,
-        t.estado,
-        t.tecnico_nombre || "Sin asignar",
-        formatDateVE(t.created_at),
-        formatDateVE(t.resolved_at),
-      ]
-        .map(escapeCsv)
-        .join(",")
-    );
-
-    const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\r\n");
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `reporte-helpdesk-mppc-${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast(
-      "success",
-      "Reporte CSV generado",
-      "El archivo se ha descargado correctamente."
-    );
   };
 
   const handlePrint = () => {
@@ -210,11 +176,11 @@ export function DashboardClient() {
         <div className="no-print flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={exportCsv}
+            onClick={exportExcel}
             className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-sm transition"
           >
             <Download className="h-4 w-4 text-emerald-700" />
-            Exportar CSV / Excel
+            Exportar Excel (.xlsx)
           </button>
           <button
             type="button"
