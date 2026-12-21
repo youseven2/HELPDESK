@@ -222,10 +222,10 @@ export function AppShell({ children, user }: AppShellProps) {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 shadow-sm hover:bg-amber-400 transition"
             >
               <LogIn className="h-3.5 w-3.5" />
-              Ingresar
+              Acceso OTIC
             </Link>
           )}
         </header>
@@ -240,7 +240,7 @@ export function AppShell({ children, user }: AppShellProps) {
             <span className="text-slate-300">|</span>
             <span>Sistema de Gestión de Soporte Técnico — OTIC</span>
           </div>
-          {user && (
+          {user ? (
             <div className="flex items-center gap-3 text-xs">
               <span className="text-slate-500">
                 Conectado como{" "}
@@ -250,6 +250,14 @@ export function AppShell({ children, user }: AppShellProps) {
                 {user.role}
               </span>
             </div>
+          ) : (
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-sm hover:bg-amber-400 transition"
+            >
+              <LogIn className="h-4 w-4 shrink-0" />
+              <span>Acceso Personal OTIC</span>
+            </Link>
           )}
         </div>
 
