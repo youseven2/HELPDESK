@@ -1,4 +1,4 @@
-const CACHE_NAME = "mppc-helpdesk-v1";
+const CACHE_NAME = "mppc-helpdesk-v2";
 const APP_SHELL = [
   "/",
   "/nuevo-ticket",
